@@ -1,3 +1,4 @@
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '';
 const TOKEN_KEY = 'campus360_token';
 
 export function getAuthToken(): string | null {
@@ -36,7 +37,10 @@ async function request<T>(path: string, options: RequestInit = {}): Promise<T> {
     headers.set('Content-Type', 'application/json');
   }
 
-  const res = await fetch(path, { ...options, headers });
+const res = await fetch(`${API_BASE_URL}${path}`, {
+  ...options,
+  headers,
+});
   const data = await res.json().catch(() => ({}));
 
   if (!res.ok) {
